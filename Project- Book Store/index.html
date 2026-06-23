@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Booksholic | Ultimate Literary Haven</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+    <nav class="navbar">
+        <div class="nav-logo"><i class="fas fa-book-open"></i> Booksholic</div>
+        <ul class="nav-links">
+            <li><a href="#" class="active">Home</a></li>
+            <li><a href="#products-section">Collections</a></li>
+            <li><a href="#" id="login-btn">Login</a></li>
+        </ul>
+        <div class="nav-icons">
+            <div class="icon-wrapper" id="wishlist-toggle">
+                <i class="fas fa-heart"></i>
+                <span id="wishlist-count">0</span>
+            </div>
+            <div class="icon-wrapper" id="cart-toggle">
+                <i class="fas fa-shopping-cart"></i>
+                <span id="cart-count">0</span>
+            </div>
+        </div>
+    </nav>
+
+    <header class="hero">
+        <div class="hero-content">
+            <h1>Welcome to Booksholic</h1>
+            <p>From Hogwarts and Indian classics to life-changing Motivation — explore 87+ handpicked titles.</p>
+            <a href="#products-section" class="btn">Explore Masterpieces</a>
+        </div>
+    </header>
+
+    <main id="products-section" class="container">
+        <h2 class="section-title">Our World-Class Collection (<span id="total-product-count">0</span> Titles)</h2>
+        <div class="product-grid" id="product-container">
+            </div>
+    </main>
+
+    <div class="modal-overlay" id="login-modal">
+        <div class="modal">
+            <span class="close-modal" id="close-login">&times;</span>
+            <h2>Sign In to Booksholic</h2>
+            <form id="login-form">
+                <div class="form-group">
+                    <label>Email Address</label>
+                    <input type="email" required placeholder="name@domain.com">
+                </div>
+                <div class="form-group">
+                    <label>Password</label>
+                    <input type="password" required placeholder="••••••••">
+                </div>
+                <button type="submit" class="btn btn-block">Access Account</button>
+            </form>
+        </div>
+    </div>
+
+    <div class="sidebar" id="cart-sidebar">
+        <div class="sidebar-header">
+            <h3>Your Shopping Cart</h3>
+            <span class="close-sidebar" id="close-cart">&times;</span>
+        </div>
+        <div class="sidebar-content" id="cart-items"></div>
+        <div class="sidebar-footer">
+            <h4>Grand Total: ₹<span id="cart-total">0.00</span></h4>
+            <button class="btn btn-block" onclick="alert('Thank you for shopping with Booksholic!')">Proceed to Checkout</button>
+        </div>
+    </div>
+
+    <div class="sidebar" id="wishlist-sidebar">
+        <div class="sidebar-header">
+            <h3>Your Personal Wishlist</h3>
+            <span class="close-sidebar" id="close-wishlist">&times;</span>
+        </div>
+        <div class="sidebar-content" id="wishlist-items"></div>
+    </div>
+
+    <footer>
+        <div class="footer-container">
+            <div class="footer-about">
+                <h3>Booksholic</h3>
+                <p>Curating global literary collections from legendary authors worldwide since 2026.</p>
+            </div>
+            <div class="footer-links">
+                <h4>Legal & Support</h4>
+                <ul>
+                    <li><a href="#">Privacy Policy</a></li>
+                    <li><a href="#">Terms of Service</a></li>
+                    <li><a href="#">Global Shipping Info</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            &copy; 2026 Booksholic. Designed for Book Enthusiasts.
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
