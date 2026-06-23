@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Employee Account Manager</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial,sans-serif;
+}
+
+body{
+    background:#f3f4f6;
+    padding:30px;
+}
+
+.container{
+    max-width:900px;
+    margin:auto;
+}
+
+h1{
+    text-align:center;
+    margin-bottom:20px;
+}
+
+.form-box{
+    background:white;
+    padding:20px;
+    border-radius:12px;
+    box-shadow:0 4px 10px rgba(0,0,0,.1);
+}
+
+input{
+    width:100%;
+    padding:10px;
+    margin:8px 0;
+    border:1px solid #ccc;
+    border-radius:8px;
+}
+
+button{
+    width:100%;
+    padding:12px;
+    background:#2563eb;
+    color:white;
+    border:none;
+    border-radius:8px;
+    cursor:pointer;
+}
+
+button:hover{
+    background:#1746a2;
+}
+
+table{
+    width:100%;
+    margin-top:20px;
+    border-collapse:collapse;
+    background:white;
+}
+
+th,td{
+    padding:12px;
+    border:1px solid #ddd;
+    text-align:center;
+}
+
+th{
+    background:#2563eb;
+    color:white;
+}
+
+.delete-btn{
+    background:red;
+    padding:8px;
+}
+
+.delete-btn:hover{
+    background:darkred;
+}
+</style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>Employee Account Management</h1>
+
+<div class="form-box">
+
+<input type="text" id="name" placeholder="Employee Name">
+
+<input type="text" id="empId" placeholder="Employee ID">
+
+<input type="text" id="bank" placeholder="Bank Name">
+
+<input type="text" id="account" placeholder="Account Number">
+
+<input type="text" id="ifsc" placeholder="IFSC Code">
+
+<input type="text" id="username" placeholder="Username">
+
+<input type="password" id="password" placeholder="Password">
+
+<button onclick="saveEmployee()">
+Save Employee
+</button>
+
+</div>
+
+<table>
+
+<thead>
+<tr>
+<th>Name</th>
+<th>ID</th>
+<th>Bank</th>
+<th>Account</th>
+<th>IFSC</th>
+<th>Username</th>
+<th>Action</th>
+</tr>
+</thead>
+
+<tbody id="employeeTable"></tbody>
+
+</table>
+
+</div>
+
+<script>
+
+let employees=[];
+
+function saveEmployee(){
+
+let employee={
+name:name.value,
+id:empId.value,
+bank:bank.value,
+account:account.value,
+ifsc:ifsc.value,
+username:username.value,
+password:password.value
+};
+
+employees.push(employee);
+
+display();
+
+document.querySelectorAll("input")
+.forEach(i=>i.value="");
+
+}
+
+function display(){
+
+let table="";
+
+employees.forEach((e,index)=>{
+
+table+=`
+<tr>
+
+<td>${e.name}</td>
+
+<td>${e.id}</td>
+
+<td>${e.bank}</td>
+
+<td>${e.account}</td>
+
+<td>${e.ifsc}</td>
+
+<td>${e.username}</td>
+
+<td>
+<button class="delete-btn"
+onclick="remove(${index})">
+Delete
+</button>
+</td>
+
+</tr>
+`;
+
+});
+
+employeeTable.innerHTML=table;
+
+}
+
+function remove(index){
+
+employees.splice(index,1);
+
+display();
+
+}
+
+</script>
+
+</body>
+</html>
